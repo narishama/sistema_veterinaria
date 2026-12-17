@@ -1,0 +1,1 @@
+import {Navigate,Outlet,useLocation} from 'react-router';import useAuth from '../hooks/useAuth';export default function ProtectedRoute({children}){const {autenticado}=useAuth();const location=useLocation();return autenticado?(children || <Outlet/>):<Navigate to="/login" replace state={{from:location.pathname}}/>;}

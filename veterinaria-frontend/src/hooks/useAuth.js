@@ -1,0 +1,2 @@
+import useAuthStore from '../store/authStore';import {iniciarSesion} from '../services/authService';
+export default function useAuth(){const usuario=useAuthStore(s=>s.usuario),token=useAuthStore(s=>s.token),establecerSesion=useAuthStore(s=>s.establecerSesion),logout=useAuthStore(s=>s.cerrarSesion);const login=async(correo,password)=>{const r=await iniciarSesion({correo,password});establecerSesion(r.usuario,r.token);return r;};return {usuario,token,autenticado:Boolean(token),login,logout};}
