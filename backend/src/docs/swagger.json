@@ -1,0 +1,214 @@
+
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SmartVet API",
+    "version": "1.0.0",
+    "description": "Documentación JSON de los endpoints de autenticación de SmartVet"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Autenticación",
+      "description": "Registro, inicio de sesión y confirmación de cuentas"
+    }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Autenticación"],
+        "summary": "Registrar un nuevo usuario",
+        "description": "Registra un veterinario y envía un correo de confirmación.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Registro"
+              },
+              "example": {
+                "nombre": "Ana",
+                "apellido": "Perez",
+                "direccion": "Quito",
+                "celular": "0991234567",
+                "correo": "anita@gmail.com",
+                "password": "SmartVet$2026"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuario registrado correctamente."
+          },
+          "400": {
+            "description": "Faltan campos o existen datos inválidos."
+          },
+          "409": {
+            "description": "El correo ya está registrado."
+          },
+          "503": {
+            "description": "La cuenta fue creada, pero no se pudo enviar el correo."
+          },
+          "500": {
+            "description": "Error interno al registrar usuario."
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Autenticación"],
+        "summary": "Iniciar sesión",
+        "description": "Valida las credenciales y genera un token JWT.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["correo", "password"],
+                "properties": {
+                  "correo": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "aine@gmail.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "example": "SmartVet$2026"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inicio de sesión correcto. Devuelve un token JWT."
+          },
+          "400": {
+            "description": "Correo y contraseña son obligatorios."
+          },
+          "401": {
+            "description": "Credenciales incorrectas."
+          },
+          "403": {
+            "description": "Correo sin confirmar o usuario inactivo."
+          },
+          "500": {
+            "description": "Error interno al iniciar sesión."
+          }
+        }
+      }
+    },
+    "/api/auth/confirm/{token}": {
+      "post": {
+        "tags": ["Autenticación"],
+        "summary": "Confirmar correo electrónico",
+        "description": "Confirma la cuenta utilizando el token recibido por correo.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "description": "Token de confirmación de 64 caracteres hexadecimales.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correo confirmado correctamente."
+          },
+          "400": {
+            "description": "Enlace inválido, utilizado o expirado."
+          },
+          "500": {
+            "description": "Error interno al confirmar la cuenta."
+          }
+        }
+      }
+    },
+    "/api/auth/perfil": {
+      "get": {
+        "tags": ["Autenticación"],
+        "summary": "Obtener perfil del usuario",
+        "description": "Obtiene los datos del usuario autenticado mediante JWT.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Perfil obtenido correctamente."
+          },
+          "401": {
+            "description": "Token ausente, inválido o expirado."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Registro": {
+        "type": "object",
+        "required": [
+          "nombre",
+          "apellido",
+          "direccion",
+          "celular",
+          "correo",
+          "password"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "Ana"
+          },
+          "apellido": {
+            "type": "string",
+            "example": "Perez"
+          },
+          "direccion": {
+            "type": "string",
+            "example": "Quito"
+          },
+          "celular": {
+            "type": "string",
+            "example": "0991234567"
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "ana@gmail.com"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "example": "SmartVet$2026"
+          }
+        }
+      }
+    }
+  }
+}

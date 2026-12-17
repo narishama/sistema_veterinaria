@@ -74,7 +74,7 @@ const registrarUsuario = async (req, res) => {
     } catch (errorCorreo) {
       console.error("Error al enviar correo:", errorCorreo);
 
-      return res.status(503).json({
+      return res.status(403).json({
         mensaje:
           "La cuenta fue creada, pero no se pudo enviar el correo de confirmación. Contacta al administrador para reintentar el envío."
       });
@@ -91,6 +91,7 @@ const registrarUsuario = async (req, res) => {
         correoConfirmado: usuario.correoConfirmado
       }
     });
+    
 
   } catch (error) {
     if (error.code === 11000) {
