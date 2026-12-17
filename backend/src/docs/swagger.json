@@ -37,7 +37,7 @@
                 "apellido": "Perez",
                 "direccion": "Quito",
                 "celular": "0991234567",
-                "correo": "anita@gmail.com",
+                "correo": "ana@gmail.com",
                 "password": "SmartVet$2026"
               }
             }
@@ -79,7 +79,7 @@
                   "correo": {
                     "type": "string",
                     "format": "email",
-                    "example": "aine@gmail.com"
+                    "example": "ana@gmail.com"
                   },
                   "password": {
                     "type": "string",
